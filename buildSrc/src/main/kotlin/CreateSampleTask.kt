@@ -178,7 +178,6 @@ abstract class CreateSampleTask : DefaultTask() {
     private fun buildGradle(pkg: String): String = licenseHeader + "\n\n" + """
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.jetbrains.kotlin.android)
     alias(libs.plugins.ksp)
     alias(libs.plugins.compose.compiler)
 }

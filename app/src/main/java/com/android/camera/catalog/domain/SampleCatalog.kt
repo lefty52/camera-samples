@@ -22,35 +22,25 @@ import androidx.compose.ui.graphics.Color
 import com.android.camera.catalog.R
 import com.android.camera.coretheme.extendedColorScheme
 import com.android.camera2.extensions.Camera2ExtensionsScreen
-import com.android.camera2.hdrvideo.Camera2HdrVideo
 import com.android.camera2.hdrviewfinder.Camera2HdrViewfinderScreen
 import com.android.camera2.manualcontrols.Camera2ManualControlsScreen
 import com.android.camera2.qrscanner.Camera2QrScannerScreen
 import com.android.camera2.rawcapture.Camera2RawCaptureScreen
-import com.android.camera2.slowmotion.Camera2SlowMotionScreen
 import com.android.camera2.takeaphoto.Camera2TakeAPhotoScreen
-import com.android.camera2.takeavideo.Camera2TakeAVideoScreen
 import com.android.camera2.zoomandtorch.Camera2ZoomAndTorchScreen
-import com.android.camerax.concurrentcamera.CameraXConcurrentCameraScreen
 import com.android.camerax.effects.CameraXEffectsScreen
 import com.android.camerax.exposure.CameraXExposureScreen
 import com.android.camerax.extensions.CameraXExtensionsScreen
 import com.android.camerax.featurecombination.CameraXFeatureCombination
-import com.android.camerax.flipwhilerecording.CameraXFlipWhileRecording
 import com.android.camerax.greenscreen.CameraXGreenScreenScreen
-import com.android.camerax.hdrvideo.CameraXHdrVideo
 import com.android.camerax.imagelabeling.CameraXImageLabelingScreen
 import com.android.camerax.lowlightboost.CameraXLowLightBoost
 import com.android.camerax.luminosity.CameraXLuminosityScreen
 import com.android.camerax.media3effects.CameraXMedia3EffectsScreen
 import com.android.camerax.qrscanner.CameraXQrScannerScreen
 import com.android.camerax.rawcapture.CameraXRawCaptureScreen
-import com.android.camerax.slowmotion.CameraXSlowMotionScreen
 import com.android.camerax.takeaphoto.CameraXTakeAPhotoScreen
-import com.android.camerax.takeavideo.CameraXTakeAVideoScreen
 import com.android.camerax.ultrahdr.CameraXUltraHdrScreen
-import com.android.camerax.videopauseresume.CameraXVideoPauseResumeScreen
-import com.android.camerax.videostabilization.CameraXVideoStabilization
 import com.android.camerax.zoomandtorch.CameraXZoomAndTorchScreen
 
 val sampleCatalog =
@@ -70,42 +60,6 @@ val sampleCatalog =
             sampleEntryScreen = { Camera2TakeAPhotoScreen() },
             type = SampleType.CAMERA2,
             category = SampleCategory.IMAGES,
-        ),
-        SampleCatalogItem(
-            title = R.string.camerax_takeavideo_list_title,
-            description = R.string.camerax_takeavideo_list_description,
-            route = "CameraXTakeAVideoScreen",
-            sampleEntryScreen = { CameraXTakeAVideoScreen() },
-            type = SampleType.CAMERAX,
-            category = SampleCategory.VIDEO,
-            tags = listOf(SampleTags.VIDEO),
-        ),
-        SampleCatalogItem(
-            title = R.string.camera2_takeavideo_list_title,
-            description = R.string.camera2_takeavideo_list_description,
-            route = "Camera2TakeAVideoScreen",
-            sampleEntryScreen = { Camera2TakeAVideoScreen() },
-            type = SampleType.CAMERA2,
-            category = SampleCategory.VIDEO,
-            tags = listOf(SampleTags.VIDEO),
-        ),
-        SampleCatalogItem(
-            title = R.string.camerax_slowmotion_list_title,
-            description = R.string.camerax_slowmotion_list_description,
-            route = "CameraXSlowMotionScreen",
-            sampleEntryScreen = { CameraXSlowMotionScreen() },
-            type = SampleType.CAMERAX,
-            category = SampleCategory.VIDEO,
-            tags = listOf(SampleTags.VIDEO),
-        ),
-        SampleCatalogItem(
-            title = R.string.camera2_slowmotion_list_title,
-            description = R.string.camera2_slowmotion_list_description,
-            route = "Camera2SlowMotionScreen",
-            sampleEntryScreen = { Camera2SlowMotionScreen() },
-            type = SampleType.CAMERA2,
-            category = SampleCategory.VIDEO,
-            tags = listOf(SampleTags.VIDEO),
         ),
         SampleCatalogItem(
             title = R.string.camerax_qrscanner_list_title,
@@ -211,23 +165,6 @@ val sampleCatalog =
             category = SampleCategory.IMAGES,
         ),
         SampleCatalogItem(
-            title = R.string.camerax_concurrentcamera_list_title,
-            description = R.string.camerax_concurrentcamera_list_description,
-            route = "CameraXConcurrentCameraScreen",
-            sampleEntryScreen = { CameraXConcurrentCameraScreen() },
-            type = SampleType.CAMERAX,
-            category = SampleCategory.GRAPHICS,
-        ),
-        SampleCatalogItem(
-            title = R.string.camerax_videopauseresume_list_title,
-            description = R.string.camerax_videopauseresume_list_description,
-            route = "CameraXVideoPauseResumeScreen",
-            sampleEntryScreen = { CameraXVideoPauseResumeScreen() },
-            type = SampleType.CAMERAX,
-            category = SampleCategory.VIDEO,
-            tags = listOf(SampleTags.VIDEO),
-        ),
-        SampleCatalogItem(
             title = R.string.camerax_rawcapture_list_title,
             description = R.string.camerax_rawcapture_list_description,
             route = "CameraXRawCaptureScreen",
@@ -271,48 +208,12 @@ val sampleCatalog =
             tags = listOf(SampleTags.ML_KIT, SampleTags.ANALYSIS),
         ),
         SampleCatalogItem(
-            title = R.string.camerax_hdrvideo_list_title,
-            description = R.string.camerax_hdrvideo_list_description,
-            route = "CameraXHdrVideo",
-            sampleEntryScreen = { CameraXHdrVideo() },
-            type = SampleType.CAMERAX,
-            category = SampleCategory.VIDEO,
-            tags = listOf(SampleTags.VIDEO),
-        ),
-        SampleCatalogItem(
-            title = R.string.camera2_hdrvideo_list_title,
-            description = R.string.camera2_hdrvideo_list_description,
-            route = "Camera2HdrVideo",
-            sampleEntryScreen = { Camera2HdrVideo() },
-            type = SampleType.CAMERA2,
-            category = SampleCategory.VIDEO,
-            tags = listOf(SampleTags.VIDEO),
-        ),
-        SampleCatalogItem(
             title = R.string.camerax_lowlightboost_list_title,
             description = R.string.camerax_lowlightboost_list_description,
             route = "CameraXLowLightBoost",
             sampleEntryScreen = { CameraXLowLightBoost() },
             type = SampleType.CAMERAX,
             category = SampleCategory.CONTROLS,
-        ),
-        SampleCatalogItem(
-            title = R.string.camerax_videostabilization_list_title,
-            description = R.string.camerax_videostabilization_list_description,
-            route = "CameraXVideoStabilization",
-            sampleEntryScreen = { CameraXVideoStabilization() },
-            type = SampleType.CAMERAX,
-            category = SampleCategory.VIDEO,
-            tags = listOf(SampleTags.VIDEO),
-        ),
-        SampleCatalogItem(
-            title = R.string.camerax_flipwhilerecording_list_title,
-            description = R.string.camerax_flipwhilerecording_list_description,
-            route = "CameraXFlipWhileRecording",
-            sampleEntryScreen = { CameraXFlipWhileRecording() },
-            type = SampleType.CAMERAX,
-            category = SampleCategory.VIDEO,
-            tags = listOf(SampleTags.VIDEO),
         ),
         SampleCatalogItem(
             title = R.string.camerax_featurecombination_list_title,

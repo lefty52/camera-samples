@@ -1,3 +1,6 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+
 /*
  * Copyright 2026 The Android Open Source Project
  *
@@ -15,7 +18,6 @@
  */
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.jetbrains.kotlin.android)
     alias(libs.plugins.jetbrains.kotlin.serialization)
     alias(libs.plugins.hilt.plugin)
     alias(libs.plugins.ksp)
@@ -28,8 +30,8 @@ android {
 
     defaultConfig {
         applicationId = "com.android.camera.catalog"
-        minSdk = 23
-        targetSdk = 37
+        minSdk = 34
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
@@ -60,7 +62,16 @@ android {
 kotlin {
     jvmToolchain(17)
 }
-
+//kotlin {
+//    compilerOptions {
+////        languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_0
+//        jvmTarget = JvmTarget.fromTarget("17")
+//        languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.fromVersion("2.4")
+//        apiVersion = KotlinVersion.fromVersion("2.4")
+//        // Optional: Set jvmTarget
+//        // jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
+//    }
+//}
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -80,15 +91,11 @@ dependencies {
     implementation(project(":core-theme"))
     implementation(project(":samples:camerax-media3effects"))
     implementation(project(":samples:camerax-rawcapture"))
-    implementation(project(":samples:camerax-slowmotion"))
     implementation(project(":samples:camerax-featurecombination"))
-    implementation(project(":samples:camerax-flipwhilerecording"))
-    implementation(project(":samples:camerax-videostabilization"))
     implementation(project(":samples:camerax-lowlightboost"))
 
     // CameraX Samples
     implementation(project(":samples:camerax-takeaphoto"))
-    implementation(project(":samples:camerax-takeavideo"))
     implementation(project(":samples:camerax-qrscanner"))
     implementation(project(":samples:camerax-imagelabeling"))
     implementation(project(":samples:camerax-extensions"))
@@ -96,22 +103,16 @@ dependencies {
     implementation(project(":samples:camerax-exposure"))
     implementation(project(":samples:camerax-luminosity"))
     implementation(project(":samples:camerax-ultrahdr"))
-    implementation(project(":samples:camerax-concurrentcamera"))
-    implementation(project(":samples:camerax-videopauseresume"))
     implementation(project(":samples:camerax-effects"))
     implementation(project(":samples:camerax-greenscreen"))
-    implementation(project(":samples:camerax-hdrvideo"))
 
     // Camera2 Samples
     implementation(project(":samples:camera2-takeaphoto"))
-    implementation(project(":samples:camera2-takeavideo"))
-    implementation(project(":samples:camera2-slowmotion"))
     implementation(project(":samples:camera2-extensions"))
     implementation(project(":samples:camera2-hdrviewfinder"))
     implementation(project(":samples:camera2-zoomandtorch"))
     implementation(project(":samples:camera2-manualcontrols"))
     implementation(project(":samples:camera2-qrscanner"))
-    implementation(project(":samples:camera2-hdrvideo"))
     implementation(project(":samples:camera2-rawcapture"))
 
     testImplementation(libs.junit)

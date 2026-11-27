@@ -107,7 +107,6 @@ fun CameraXFeatureCombination(
                     when (state) {
                         is CameraXFeatureCombinationUiState.Loading -> state.isFrontCamera
                         is CameraXFeatureCombinationUiState.Ready -> state.isFrontCamera
-                        else -> false
                     }
                 DiagnosticContent(
                     isFrontCamera = isFrontCamera,
